@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy</title>
+
+  <!-- Page Styles -->
+  <style>
+    html {
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ4YdwWzx9jb2kmWEQzJLh6Zmr-sSjNcP6-8k6OBeZ&s");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: "Bradley Hand", cursive;
+      font-size: 62px;
+      margin-top: 2%;
+      color: aquamarine;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    h1:hover {
+      transform: scale(1.2);
+    }
+
+    /* Main Container */
+    #input-box {
+      width: 1400px;
+      height: 500px;
+      padding: 30px;
+      margin: -2% auto 0 auto;
+      background-image: url("https://media.istockphoto.com/id/1092823870/vector/seamless-background-pattern-gray-grayscale-wallpaper-vector-illustration.jpg");
+      border-radius: 20px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    #box4 {
+      height: 167px;
+      width: 1050px;
+    }
+
+    /* Hide Sections Initially */
+    #moviehappy,
+    #songhappy,
+    #bookhappy,
+    #webshappy {
+      display: none;
+    }
+
+    /* Cards */
+    .movies,
+    .songs,
+    .books,
+    .web {
+      width: 220px;
+      height: 330px;
+      background-color: bisque;
+      border-radius: 20px;
+      float: left;
+      margin-left: 33px;
+      cursor: pointer;
+    }
+
+    #happy {
+      margin-left: 35px;
+      margin-right: 15px;
+    }
+
+    /* Hover Animation */
+    .zoomable {
+      transition: transform 0.3s, background-color 0.3s;
+      color: aqua;
+    }
+
+    .zoomable:hover {
+      background-color: #10ffef;
+      font-style: oblique;
+      transform: scale(1.24);
+    }
+
+    /* Blinking Heading */
+    @keyframes blink {
+      0% { color: cyan; }
+      50% { color: blue; }
+      100% { color: red; }
+    }
+
+    .blink {
+      animation: blink 1s linear infinite;
+      font-size: 36px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page Title -->
+  <h1>HAPPINESS</h1>
+
+  <!-- Main Content -->
+  <div id="input-box">
+    <center>
+      <div id="cover" style="width:100%">
+
+        <!-- Intro Text -->
+        <div id="box4">
+          <div id="happytext"></div>
+          <br><br>
+
+          <!-- Category Selection -->
+          <div id="happybot">
+            <div id="see">
+
+              <!-- Movies -->
+              <div id="movies" class="movies">
+                <center>
+                  <div class="zoomable">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1057/1057467.png"
+                         style="height:200px;width:200px;border-radius:25px;padding-top:20px;">
+                    <h3>MOVIES</h3>
+                  </div>
+                </center>
+              </div>
+
+              <!-- Songs -->
+              <div id="songs" class="songs">
+                <center>
+                  <div class="zoomable">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2424/2424726.png"
+                         style="height:200px;width:200px;border-radius:25px;padding-top:20px;">
+                    <h3>SONGS</h3>
+                  </div>
+                </center>
+              </div>
+
+              <!-- Books -->
+              <div id="books" class="books">
+                <center>
+                  <div class="zoomable">
+                    <img src="https://cdn-icons-png.flaticon.com/128/3145/3145765.png"
+                         style="height:200px;width:200px;border-radius:25px;padding-top:20px;">
+                    <h3>BOOKS</h3>
+                  </div>
+                </center>
+              </div>
+
+              <!-- Web Series -->
+              <div id="web" class="web">
+                <center>
+                  <div class="zoomable">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4660/4660948.png"
+                         style="height:200px;width:200px;border-radius:25px;padding-top:20px;">
+                    <h3>WEBSERIES</h3>
+                  </div>
+                </center>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </center>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function runByDefault() {
+      const responseText =
+        "We know that you're happy right now, we'll help you maintain your mood. Choose any and enjoy right now.";
+      const responseElement = document.getElementById("happytext");
+
+      function displayResponseText() {
+        for (let i = 0; i < responseText.length; i++) {
+          setTimeout(() => {
+            responseElement.textContent += responseText[i];
+          }, i * 50);
+        }
+      }
+
+      responseElement.style.color = "red";
+      responseElement.style.fontSize = "40px";
+      responseElement.style.fontFamily = "Courier New, monospace";
+
+      displayResponseText();
+      document.getElementById("input-box").style.width = "1045px";
+    }
+
+    window.onload = runByDefault;
+
+    document.getElementById("movies").onclick = () => {
+      document.getElementById("moviehappy").style.display = "inline";
+      document.getElementById("box4").style.display = "none";
+    };
+
+    document.getElementById("songs").onclick = () => {
+      document.getElementById("songhappy").style.display = "inline";
+      document.getElementById("box4").style.display = "none";
+    };
+
+    document.getElementById("books").onclick = () => {
+      document.getElementById("bookhappy").style.display = "inline";
+      document.getElementById("box4").style.display = "none";
+    };
+
+    document.getElementById("web").onclick = () => {
+      document.getElementById("webshappy").style.display = "inline";
+      document.getElementById("box4").style.display = "none";
+    };
+  </script>
+
+</body>
+</html>
